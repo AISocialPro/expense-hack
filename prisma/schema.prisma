@@ -1,0 +1,80 @@
+// prisma/schema.prisma
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum ExpenseState {
+  DRAFT
+  SUBMITTED
+  IN_APPROVAL
+  APPROVED
+  REJECTED
+}
+
+enum Category {
+  TRAVEL
+  MEAL
+  OFFICE
+  OTHER
+}
+
+enum RuleMode {
+  PERCENT
+  SPECIFIC
+  HYBRID
+}
+
+model User {
+  id        String    @id @default(cuid())
+  email     String    @unique
+  name      String?
+  role      String? // admin | manager | employee
+  expenses  Expense[] @relation("Owner")
+  createdAt DateTime  @default(now())
+}
+
+model Expense {
+  id             String       @id @default(cuid())
+  title          String
+  category       Category
+  amount         Decimal      @db.Decimal(14, 2)
+  currency       String
+  date           DateTime
+  description    String?
+  state          ExpenseState @default(SUBMITTED)
+  policyBreached Boolean?     @default(false)
+  ownerId        String
+  owner          User         @relation("Owner", fields: [ownerId], references: [id])
+  createdAt      DateTime     @default(now())
+  approvedAt     DateTime?
+}
+
+model ApprovalRule {
+  id               String    @id @default(cuid())
+  name             String
+  mode             RuleMode
+  percentRequired  Int?
+  threshold        Int?
+  specificApprover String?
+  category         Category?
+  active           Boolean   @default(true)
+  createdAt        DateTime  @default(now())
+}
+
+model Policy {
+  id                String   @id @default(cuid())
+  category          Category
+  amountCap         Int?
+  maxClaimsPerMonth Int?
+  vendorWhitelist   String?
+  receiptRequired   Boolean  @default(true)
+  weekendFlag       Boolean  @default(false)
+  active            Boolean  @default(true)
+  createdAt         DateTime @default(now())
+}

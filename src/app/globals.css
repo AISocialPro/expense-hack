@@ -1,0 +1,17 @@
+/* src/app/globals.css — Tailwind v4 */
+
+@import "tailwindcss";
+
+/* optional: your small design tokens from earlier */
+.page { @apply mx-auto max-w-[1440px] px-6 py-5; }
+.card { @apply bg-white border border-gray-200 rounded-xl p-4 shadow-sm; }
+.card-title { @apply text-sm font-semibold text-gray-700 mb-3; }
+.input { @apply w-full rounded-lg border border-gray-200 px-3 py-2 outline-none focus:ring-2 focus:ring-indigo-200; }
+.th { @apply text-left p-2 text-xs font-medium text-gray-500; }
+.td { @apply p-2 text-sm text-gray-700; }
+
+/* category chips */
+[data-cat="TRAVEL"]{ background:#2563EB }
+[data-cat="MEAL"]{ background:#10B981 }
+[data-cat="OFFICE"]{ background:#F59E0B }
+[data-cat="OTHER"]{ background:#06B6D4 }
